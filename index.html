@@ -19,45 +19,72 @@ button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
 <main id="view"></main>
 <script>
 const D={
-"Needs and wants":`Ho bisogno di...|I need...|Ho bisogno di aiuto.|I need help.
+"A1: First words":`Mi chiamo...|My name is...|Mi chiamo Anna.|My name is Anna.
+Sono di...|I am from...|Sono di Londra.|I am from London.
+Ho... anni|I am... years old|Ho venti anni.|I am twenty years old.
+Mi piace...|I like...|Mi piace la musica.|I like music.
+Dov'è...?|Where is...?|Dov'è il bagno?|Where is the bathroom?
+Quanto costa...?|How much is...?|Quanto costa il biglietto?|How much is the ticket?`,
+"A2: Past and routine":`Ieri ho...|Yesterday I (did)...|Ieri ho lavorato.|Yesterday I worked.
+Sono andato a...|I went to...|Sono andato a Roma.|I went to Rome.
+Da bambino...|As a child...|Da bambino giocavo fuori.|As a child I used to play outside.
+Di solito...|I usually...|Di solito mi alzo presto.|I usually get up early.
+Devo...|I have to...|Devo partire domani.|I have to leave tomorrow.`,
+"B2: Hypotheses and argument":`Se avessi..., farei...|If I had..., I would...|Se avessi tempo, farei un viaggio.|If I had time, I would take a trip.
+Benché...|Although...|Benché piova, esco.|Although it is raining, I am going out.
+A meno che non...|Unless...|Vengo, a meno che non sia tardi.|I will come, unless it is late.
+Da un lato..., dall'altro...|On one hand..., on the other...|Da un lato è utile, dall'altro costa.|On one hand it is useful, on the other it is costly.
+Mi sembra che...|It seems to me that...|Mi sembra che tu abbia ragione.|It seems to me that you are right.`,
+"C1: Nuance and connectors":`Per quanto...|However much...|Per quanto io studi, sbaglio ancora.|However much I study, I still make mistakes.
+A prescindere da...|Regardless of...|A prescindere dal prezzo, lo voglio.|Regardless of the price, I want it.
+Fermo restando che...|It being understood that...|Fermo restando che decidi tu, io aspetterei.|Bearing in mind that you decide, I would wait.
+Non è detto che...|It is not certain that...|Non è detto che venga.|It is not certain that he will come.
+Qualora...|Should it happen that...|Qualora avesse domande, mi scriva.|Should you have questions, write to me.`,
+"C2: Idioms and fine register":`In bocca al lupo!|Good luck!|Domani hai l'esame? In bocca al lupo!|Your exam is tomorrow? Good luck!
+Non vedo l'ora di...|I can't wait to...|Non vedo l'ora di partire.|I can't wait to leave.
+Acqua in bocca|Keep it to yourself|È una sorpresa: acqua in bocca!|It is a surprise: keep it to yourself!
+Tirare le somme|To draw conclusions|È ora di tirare le somme.|It is time to draw conclusions.
+Magari fosse così!|If only it were so!|Gratis? Magari fosse così!|Free? If only it were so!`,
+"A1: Needs and wants":`Ho bisogno di...|I need...|Ho bisogno di aiuto.|I need help.
 Ho voglia di...|I feel like...|Ho voglia di un gelato.|I feel like an ice cream.
 Vorrei...|I would like...|Vorrei un caffè.|I would like a coffee.
 Sto cercando...|I am looking for...|Sto cercando la stazione.|I am looking for the station.
 Preferisco...|I prefer...|Preferisco il tè.|I prefer tea.`,
-"Daily plans":`Sto per...|I am about to...|Sto per uscire.|I am about to go out.
+"A2: Daily plans":`Sto per...|I am about to...|Sto per uscire.|I am about to go out.
 Ho deciso di...|I decided to...|Ho deciso di restare.|I decided to stay.
 Ho intenzione di...|I intend to...|Ho intenzione di studiare.|I intend to study.
 Spero di...|I hope to...|Spero di vederti.|I hope to see you.
 Pensavo di...|I was thinking of...|Pensavo di cucinare.|I was thinking of cooking.`,
-"Opinions":`Penso che...|I think that...|Penso che sia vero.|I think that it is true.
+"B1: Opinions":`Penso che...|I think that...|Penso che sia vero.|I think that it is true.
 Credo che...|I believe that...|Credo che abbia ragione.|I believe that he is right.
 Trovo che...|I find that...|Trovo che sia bello.|I find that it is beautiful.
 Non sono sicuro se...|I am not sure if...|Non sono sicuro se posso venire.|I am not sure if I can come.
 Secondo me...|In my opinion...|Secondo me è troppo caro.|In my opinion it is too expensive.`,
-"Polite requests":`Posso avere...?|Can I have...?|Posso avere il conto?|Can I have the bill?
+"A2: Polite requests":`Posso avere...?|Can I have...?|Posso avere il conto?|Can I have the bill?
 Mi potrebbe dare...?|Could you give me...?|Mi potrebbe dare una mappa?|Could you give me a map?
 Le dispiace se...?|Do you mind if...?|Le dispiace se mi siedo?|Do you mind if I sit down?
 C'è un... qui vicino?|Is there a... nearby?|C'è un bancomat qui vicino?|Is there a cash machine nearby?
 Può aiutarmi a...?|Can you help me to...?|Può aiutarmi a trovare l'albergo?|Can you help me to find the hotel?`,
-"Social interaction":`Ti consiglio di...|I advise you to...|Ti consiglio di prenotare.|I advise you to book.
+"B1: Social interaction":`Ti consiglio di...|I advise you to...|Ti consiglio di prenotare.|I advise you to book.
 Grazie per...|Thank you for...|Grazie per l'invito.|Thank you for the invitation.
 Che ne dici di...?|What do you say to...?|Che ne dici di una pizza?|What do you say to a pizza?
 Sono contento che...|I am glad that...|Sono contento che tu sia qui.|I am glad that you are here.
 Mi dispiace per...|I am sorry for...|Mi dispiace per il ritardo.|I am sorry for the delay.`};
 const $=s=>document.querySelector(s),sel=$("#block"),view=$("#view");
 const all=Object.values(D).flatMap(t=>t.split("\n").map(l=>l.split("|")));
-Object.keys(D).forEach(k=>sel.add(new Option(k)));sel.add(new Option("All 25"));
+Object.keys(D).sort().forEach(k=>sel.add(new Option(k)));sel.add(new Option("All levels"));
 let mode="cards",items,i,score;
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replaceAll("...",""));u.lang="it-IT";u.rate=.85;speechSynthesis.speak(u)}
 function btn(t,f,p){const b=document.createElement("button");b.textContent=t;b.onclick=f;p.append(b);return b}
 function el(c,t,p){const d=document.createElement("div");d.className=c;d.textContent=t;p.append(d);return d}
-function start(){items=sel.value==="All 25"?all:D[sel.value].split("\n").map(l=>l.split("|"));if(mode==="quiz")items=mix(items);i=0;score=0;
+function start(){items=sel.value==="All levels"?all:D[sel.value].split("\n").map(l=>l.split("|"));if(mode==="quiz")items=mix(items);i=0;score=0;
 document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));draw()}
 function draw(){view.innerHTML="";
 if(mode==="list"){items.forEach(x=>{const c=el("card","",view);el("big",x[0],c);el("soft",x[1],c);btn("Listen",()=>say(x[0]),c)});return}
 if(i>=items.length){el("card big",`You got ${score} of ${items.length}`,view);btn("Try again",start,view);return}
 const[it,en,ex,tr]=items[i],c=el("card","",view);el("soft",`${i+1} of ${items.length}`,c);el("big",it,c);
+if(mode==="quiz")btn("Listen",()=>say(it),c);
 if(mode==="cards"){const a=el("","",c);a.hidden=true;el("",en,a);el("",ex,a);el("soft",tr,a);const r=el("row","",view);
 btn("Show meaning",()=>a.hidden=false,r);btn("Listen",()=>say(a.hidden?it:ex),r);
 btn("Back",()=>{i=(i+items.length-1)%items.length;draw()},r);btn("Next",()=>{i=(i+1)%items.length;draw()},r)}
