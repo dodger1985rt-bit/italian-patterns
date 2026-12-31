@@ -15,7 +15,7 @@ button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
 </style></head><body>
 <h1>Italian patterns</h1>
 <select id="block" aria-label="Choose a block"></select>
-<nav><button data-m="cards">Cards</button><button data-m="quiz">Quiz</button><button data-m="list">List</button></nav>
+<nav><button data-m="lesson">Lessons</button><button data-m="cards">Cards</button><button data-m="quiz">Quiz</button><button data-m="list">List</button></nav>
 <main id="view"></main>
 <script>
 const D={
@@ -73,12 +73,24 @@ Mi dispiace per...|I am sorry for...|Mi dispiace per il ritardo.|I am sorry for 
 const $=s=>document.querySelector(s),sel=$("#block"),view=$("#view");
 const all=Object.values(D).flatMap(t=>t.split("\n").map(l=>l.split("|")));
 Object.keys(D).sort().forEach(k=>sel.add(new Option(k)));sel.add(new Option("All levels"));
-let mode="cards",items,i,score;
+let mode="lesson",items,i,score;
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replaceAll("...",""));u.lang="it-IT";u.rate=.85;speechSynthesis.speak(u)}
 function btn(t,f,p){const b=document.createElement("button");b.textContent=t;b.onclick=f;p.append(b);return b}
 function el(c,t,p){const d=document.createElement("div");d.className=c;d.textContent=t;p.append(d);return d}
-function start(){items=sel.value==="All levels"?all:D[sel.value].split("\n").map(l=>l.split("|"));if(mode==="quiz")items=mix(items);i=0;score=0;
+
+const L={
+"1: Saying what you would like":[["Vorrei means “I would like”. Say: I would like","Vorrei"],["Un caffè is “a coffee”. Say: I would like a coffee","Vorrei un caffè"],["Prendere means “to take” or “to have”. Say: I would like to have a coffee","Vorrei prendere un caffè"],["Per favore is “please”. Now ask politely for that coffee","Vorrei prendere un caffè, per favore"],["Un tè is “a tea”. Say: I would like to have a tea, please","Vorrei prendere un tè, per favore"],["E is “and”. Ask for a coffee and a tea","Vorrei un caffè e un tè, per favore"]],
+"2: Talking about plans":[["Ho deciso di means “I have decided to”. Say it","Ho deciso di"],["Prenotare means “to book”. Say: I have decided to book","Ho deciso di prenotare"],["Un tavolo is “a table”. Say: I have decided to book a table","Ho deciso di prenotare un tavolo"],["Vorrei is back. Say: I would like to book a table","Vorrei prenotare un tavolo"],["Per stasera is “for this evening”. Say: I would like to book a table for this evening","Vorrei prenotare un tavolo per stasera"],["Now say: I have decided to have a coffee","Ho deciso di prendere un caffè"]],
+"3: Giving your opinion":[["Penso che means “I think that”. Say it","Penso che"],["È means “it is”; after penso che it becomes sia. Say: I think that it is","Penso che sia"],["Possibile is “possible”. Say: I think that it is possible","Penso che sia possibile"],["Non goes first to make it negative. Say: I don't think that it is possible","Non penso che sia possibile"],["Say: I think that it is possible to book a table","Penso che sia possibile prenotare un tavolo"],["One from earlier: I would like a coffee, please","Vorrei un caffè, per favore"]]};
+function lesson(){view.innerHTML="";const name=sel.value in L?sel.value:Object.keys(L)[0],steps=L[name];
+if(i>=steps.length){el("card big","Lesson complete",view);btn("Repeat lesson",start,view);return}
+const[q,a]=steps[i],c=el("card","",view);el("soft",`Step ${i+1} of ${steps.length}. Say it aloud before you reveal.`,c);el("",q,c);
+const ans=el("big","",c),r=el("row","",view);
+btn("Reveal",()=>{ans.textContent=a;say(a)},r);btn("Hear it again",()=>say(a),r);btn("Next",()=>{i++;lesson()},r)}
+function fill(){sel.innerHTML="";const k=mode==="lesson"?Object.keys(L):[...Object.keys(D).sort(),"All levels"];k.forEach(x=>sel.add(new Option(x)))}
+function start(){if(mode==="lesson"){i=0;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));lesson();return}
+items=sel.value==="All levels"?all:D[sel.value].split("\n").map(l=>l.split("|"));if(mode==="quiz")items=mix(items);i=0;score=0;
 document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));draw()}
 function draw(){view.innerHTML="";
 if(mode==="list"){items.forEach(x=>{const c=el("card","",view);el("big",x[0],c);el("soft",x[1],c);btn("Listen",()=>say(x[0]),c)});return}
@@ -92,5 +104,5 @@ else{const s=el("stack","",view);let done=false;
 mix([en,...mix(all.filter(x=>x[1]!==en)).slice(0,3).map(x=>x[1])]).forEach(o=>btn(o,e=>{if(done)return;done=true;
 if(o===en){score++;e.target.className="ok";e.target.textContent=o+" ✓"}else{e.target.className="no";e.target.textContent=o+" ✗";[...s.children].find(b=>b.textContent===en).className="ok"}
 el("soft",`${ex} (${tr})`,c);btn("Next",()=>{i++;draw()},view)},s))}}
-sel.onchange=start;document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;start()});start();
+sel.onchange=start;fill();document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;fill();start()});start();
 </script></body></html>
